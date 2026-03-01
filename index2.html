@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Interaktif Barisan dan Deret Aritmetika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Math&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f4ff;
+      --card-bg: #ffffff;
+      --primary: #4f6ef7;
+      --primary-light: #e8ecff;
+      --accent: #f97c5a;
+      --accent-light: #fff0eb;
+      --green: #34c38f;
+      --green-light: #e6faf4;
+      --text: #2d3250;
+      --muted: #8892b0;
+      --border: #2d3250;
+      --shadow: 0 4px 20px rgba(79,110,247,0.10);
+      --circle-a: #4f6ef7;
+      --circle-b: #f97c5a;
+      --row-label-bg: #e8ecff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    header h1 {
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .main-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      max-width: 860px;
+      margin: 0 auto 28px;
+      padding: 28px 24px 24px;
+    }
+
+    /* ===== COLUMN HEADERS (U1–U8) ===== */
+    .col-headers {
+      display: flex;
+      margin-bottom: 6px;
+      gap: 6px;
+      /* sama strukturnya dengan stair-row: label-width + spacer + headers */
+    }
+    .col-headers .ch-label-spacer {
+      /* placeholder selebar row-label + gap */
+      width: 90px;
+      min-width: 90px;
+      margin-right: 0;
+    }
+    .col-header {
+      width: 52px;
+      min-width: 52px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 6px;
+      padding: 3px 0;
+    }
+
+    /* ===== STAIR GRID ===== */
+    .stair-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Each row: label + spacer + boxes
+       Kotak selalu rata kanan (kolom U1 s/d Un sejajar di kanan) */
+    .stair-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    /* Spacer mendorong kotak ke kanan agar kolom U1 selalu sejajar */
+    .stair-row .spacer {
+      flex: 1;
+    }
+
+    /* Left label (a, a+b, ...) */
+    .row-label {
+      width: 90px;
+      min-width: 90px;
+      text-align: right;
+      padding-right: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--row-label-bg);
+      border-radius: 8px;
+      padding: 5px 10px 5px 6px;
+      font-family: 'Fira Math', serif;
+    }
+
+    /* Individual box (drop target) */
+    .box {
+      width: 52px;
+      height: 52px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fafbff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.2s, transform 0.15s;
+      cursor: default;
+    }
+
+    /* Highlight when dragging over */
+    .box.dragover {
+      background: var(--primary-light);
+      transform: scale(1.08);
+      border-color: var(--primary);
+    }
+
+    /* ===== CIRCLES INSIDE BOXES ===== */
+    .circle-in-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      pointer-events: none;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .circle-in-box.type-a { background: var(--circle-a); }
+    .circle-in-box.type-b { background: var(--circle-b); }
+
+    /* ===== PALETTE (drag source area) ===== */
+    .palette-section {
+      max-width: 860px;
+      margin: 0 auto 28px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .palette-section h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .palette-controls {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    /* Each draggable item group */
+    .palette-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .palette-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Fira Math', serif;
+    }
+    .palette-circles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Draggable circle */
+    .draggable-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .draggable-circle:active { cursor: grabbing; }
+    .draggable-circle:hover { transform: scale(1.12); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+    .draggable-circle.type-a { background: var(--circle-a); }
+    .draggable-circle.type-b { background: var(--circle-b); }
+
+    /* Add more button */
+    .btn-add {
+      background: none;
+      border: 2px dashed var(--muted);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-add:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Reset button */
+    .reset-btn {
+      margin-left: auto;
+      align-self: center;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .reset-btn:hover { background: var(--accent); color: #fff; }
+
+    /* ===== FORMULA SECTION ===== */
+    .formula-section {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 540px) {
+      .formula-section { grid-template-columns: 1fr; }
+      .row-label, .col-headers .ch-label-spacer { width: 72px; min-width: 72px; }
+      .box { width: 40px; height: 40px; }
+      .col-header { width: 40px; min-width: 40px; }
+    }
+
+    .formula-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .formula-card.un { border-left: 5px solid var(--primary); }
+    .formula-card.sn { border-left: 5px solid var(--accent); }
+    .formula-card h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .formula-card.un h4 { color: var(--primary); }
+    .formula-card.sn h4 { color: var(--accent); }
+    .formula-card .formula-text {
+      font-family: 'Fira Math', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .formula-card .formula-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ===== LEGEND ===== */
+    .legend {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .legend-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>Media Interaktif Barisan dan Deret Aritmetika</h1>
+  <p>Seret lingkaran ke dalam kotak untuk mengeksplorasi pola barisan aritmetika</p>
+</header>
+
+<!-- ===== STAIR GRID CARD ===== -->
+<div class="main-card">
+
+  <!-- Keterangan kolom U1–U8 -->
+  <div class="col-headers" id="colHeaders"></div>
+
+  <!-- Grid tangga -->
+  <div class="stair-grid" id="stairGrid"></div>
+
+  <!-- Legenda warna -->
+  <div class="legend" style="margin-top:18px;">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--circle-a)"></div>
+      <span>Lingkaran Biru = <strong>a</strong> (suku pertama)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--circle-b)"></div>
+      <span>Lingkaran Merah = <strong>b</strong> (beda)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PALETTE (drag source) ===== -->
+<div class="palette-section">
+  <h3>Area Sumber — Seret Lingkaran ke Kotak</h3>
+  <div class="palette-controls">
+
+    <!-- Grup lingkaran A -->
+    <div class="palette-group">
+      <label>Lingkaran a (biru)</label>
+      <div class="palette-circles" id="paletteA"></div>
+      <button class="btn-add" onclick="addCircle('a')" title="Tambah lingkaran a">+</button>
+    </div>
+
+    <!-- Grup lingkaran B -->
+    <div class="palette-group">
+      <label>Lingkaran b (merah)</label>
+      <div class="palette-circles" id="paletteB"></div>
+      <button class="btn-add" onclick="addCircle('b')" title="Tambah lingkaran b">+</button>
+    </div>
+
+    <!-- Tombol reset -->
+    <button class="reset-btn" onclick="resetAll()">↺ Reset Semua</button>
+  </div>
+</div>
+
+<!-- ===== FORMULA SECTION ===== -->
+<div class="formula-section">
+  <div class="formula-card un">
+    <h4>Rumus Suku ke-n (Barisan Aritmetika)</h4>
+    <div class="formula-text">U<sub>n</sub> = a + (n − 1)b</div>
+    <div class="formula-desc">
+      <strong>a</strong> = suku pertama &nbsp;|&nbsp;
+      <strong>b</strong> = beda (selisih antar suku) &nbsp;|&nbsp;
+      <strong>n</strong> = nomor suku
+    </div>
+  </div>
+  <div class="formula-card sn">
+    <h4>Rumus Jumlah n Suku (Deret Aritmetika)</h4>
+    <div class="formula-text">S<sub>n</sub> = n/2 · (2a + (n − 1)b)</div>
+    <div class="formula-desc">
+      <strong>S<sub>n</sub></strong> = jumlah n suku pertama dari deret aritmetika
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // DATA: definisi baris (label kiri, jumlah kotak)
+  // ============================================================
+  // Baris 1 = 8 kotak (a), baris 8 = 1 kotak (a+7b), semua rata kanan
+  const rows = [
+    { label: 'a',      boxes: 8 },
+    { label: 'a + b',  boxes: 7 },
+    { label: 'a + 2b', boxes: 6 },
+    { label: 'a + 3b', boxes: 5 },
+    { label: 'a + 4b', boxes: 4 },
+    { label: 'a + 5b', boxes: 3 },
+    { label: 'a + 6b', boxes: 2 },
+    { label: 'a + 7b', boxes: 1 },
+  ];
+
+  const TOTAL_COLS = 8; // jumlah kolom maksimum
+
+  // Menyimpan isi setiap kotak: key = "row-col", value = 'a'|'b'|null
+  const boxState = {};
+
+  // ID circle yang sedang di-drag
+  let dragType = null;
+
+  // ============================================================
+  // BUILD COLUMN HEADERS (U1 – U8)
+  // ============================================================
+  function buildColHeaders() {
+    const container = document.getElementById('colHeaders');
+    container.innerHTML = '';
+    // Placeholder selebar row-label agar header sejajar dengan kotak
+    const spacer = document.createElement('div');
+    spacer.className = 'ch-label-spacer';
+    container.appendChild(spacer);
+    // U1 – U8
+    for (let c = 1; c <= TOTAL_COLS; c++) {
+      const div = document.createElement('div');
+      div.className = 'col-header';
+      div.innerHTML = `U<sub>${c}</sub>`;
+      container.appendChild(div);
+    }
+  }
+
+  // ============================================================
+  // BUILD STAIR GRID
+  // ============================================================
+  function buildGrid() {
+    const grid = document.getElementById('stairGrid');
+    grid.innerHTML = '';
+
+    rows.forEach((rowDef, rowIdx) => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'stair-row';
+
+      // Label kiri
+      const label = document.createElement('div');
+      label.className = 'row-label';
+      label.innerHTML = rowDef.label.replace(/(\d)/g, '<sub>$1</sub>');
+      rowEl.appendChild(label);
+
+      // Spacer di KIRI mendorong kotak ke kanan (rata kanan)
+      const spacer = document.createElement('div');
+      spacer.className = 'spacer';
+      rowEl.appendChild(spacer);
+
+      // Kotak-kotak: baris dengan n kotak dimulai dari kolom ke-(TOTAL_COLS-n)
+      // sehingga kolom terakhir (Un) selalu sejajar di kanan
+      for (let col = 0; col < rowDef.boxes; col++) {
+        const colIdx = (TOTAL_COLS - rowDef.boxes) + col; // indeks kolom global 0-based
+        const key = `${rowIdx}-${colIdx}`;
+        boxState[key] = boxState[key] || null;
+
+        const box = document.createElement('div');
+        box.className = 'box';
+        box.dataset.key = key;
+
+        // Render isi jika ada
+        renderBoxContent(box, boxState[key]);
+
+        // ---- Drop events ----
+        box.addEventListener('dragover', (e) => {
+          e.preventDefault(); // izinkan drop
+          box.classList.add('dragover');
+        });
+        box.addEventListener('dragleave', () => {
+          box.classList.remove('dragover');
+        });
+        box.addEventListener('drop', (e) => {
+          e.preventDefault();
+          box.classList.remove('dragover');
+          const type = e.dataTransfer.getData('circleType'); // 'a' atau 'b'
+          boxState[key] = type;
+          renderBoxContent(box, type);
+        });
+
+        rowEl.appendChild(box);
+      }
+
+      grid.appendChild(rowEl);
+    });
+  }
+
+  // ============================================================
+  // RENDER ISI KOTAK
+  // ============================================================
+  function renderBoxContent(boxEl, type) {
+    boxEl.innerHTML = '';
+    if (!type) return;
+    const circle = document.createElement('div');
+    circle.className = `circle-in-box type-${type}`;
+    circle.textContent = type;
+    boxEl.appendChild(circle);
+  }
+
+  // ============================================================
+  // PALETTE: tambah lingkaran baru
+  // ============================================================
+  let circleCounter = 0;
+
+  function addCircle(type) {
+    const container = document.getElementById(type === 'a' ? 'paletteA' : 'paletteB');
+    const circle = createDraggableCircle(type);
+    container.appendChild(circle);
+  }
+
+  function createDraggableCircle(type) {
+    const circle = document.createElement('div');
+    circle.className = `draggable-circle type-${type}`;
+    circle.textContent = type;
+    circle.draggable = true;
+    circle.id = `circle-${++circleCounter}`;
+
+    // ---- Drag start: kirim tipe ke drop target ----
+    circle.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('circleType', type);
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+
+    return circle;
+  }
+
+  // ============================================================
+  // INISIALISASI LINGKARAN AWAL DI PALETTE
+  // ============================================================
+  function initPalette() {
+    // Mulai dengan 3 lingkaran a dan 3 lingkaran b
+    for (let i = 0; i < 3; i++) addCircle('a');
+    for (let i = 0; i < 3; i++) addCircle('b');
+  }
+
+  // ============================================================
+  // RESET: kosongkan semua kotak
+  // ============================================================
+  function resetAll() {
+    // Kosongkan state
+    for (const key in boxState) boxState[key] = null;
+    // Rebuild grid (re-render semua box)
+    buildGrid();
+  }
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  buildColHeaders();
+  buildGrid();
+  initPalette();
+</script>
+</body>
+</html>

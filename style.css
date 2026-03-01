@@ -1,0 +1,538 @@
+/* ================================================================
+   style.css — Eksplorasi Deret Aritmetika
+   Ni'matul Rizki Wahidah | Pendidikan Matematika
+   ================================================================ */
+
+/* ── Root Variables ── */
+:root {
+  --blue-light:   #dbeafe;
+  --blue-mid:     #93c5fd;
+  --blue-main:    #3b82f6;
+  --blue-dark:    #1d4ed8;
+  --blue-soft:    #eff6ff;
+  --white:        #ffffff;
+  --gray-50:      #f8fafc;
+  --gray-200:     #e2e8f0;
+  --gray-400:     #94a3b8;
+  --gray-600:     #475569;
+  --gray-800:     #1e293b;
+  --green:        #22c55e;
+  --red:          #ef4444;
+  --yellow:       #f59e0b;
+  --shadow-sm:    0 2px 8px rgba(59,130,246,.12);
+  --shadow-md:    0 4px 20px rgba(59,130,246,.18);
+  --radius:       16px;
+  --radius-sm:    10px;
+  --transition:   0.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 40%, #f0f9ff 100%);
+  min-height: 100vh;
+  color: var(--gray-800);
+  padding: 24px 16px 48px;
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeDown .7s ease both;
+}
+
+.header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1.05rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.header .badge {
+  display: inline-block;
+  background: var(--blue-main);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* link menuju pemahaman konsep */
+.header .concept-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: .95rem;
+  color: var(--blue-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.header .concept-link:hover {
+  text-decoration: underline;
+}
+
+/* ================================================================
+   LAYOUT — Container & Card
+   ================================================================ */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 28px 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--blue-light);
+  transition: box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .icon {
+  width: 32px;
+  height: 32px;
+  background: var(--blue-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+/* ================================================================
+   INPUT & FORM
+   ================================================================ */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.field input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--blue-light);
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  background: var(--blue-soft);
+  outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.field input[type="number"]:focus {
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 4px rgba(59,130,246,.15);
+  background: #fff;
+}
+
+/* ── Slider Beda (b) ── */
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.slider-wrap input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--blue-main) 0%, var(--blue-mid) 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue-main);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(59,130,246,.4);
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-val {
+  min-width: 42px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  background: var(--blue-light);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+/* ================================================================
+   TOMBOL
+   ================================================================ */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+  letter-spacing: .3px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(59,130,246,.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+  color: #fff;
+}
+
+.btn-reset {
+  background: var(--gray-200);
+  color: var(--gray-600);
+}
+
+.btn-reset:hover {
+  background: #cbd5e1;
+  box-shadow: none;
+}
+
+/* ================================================================
+   VISUALISASI TANGGA
+   ================================================================ */
+.stair-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 220px;
+  padding: 0 4px 8px;
+  overflow-x: auto;
+}
+
+.stair-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  animation: riseUp .5s ease both;
+}
+
+.stair-block {
+  width: 44px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #60a5fa, var(--blue-main));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(59,130,246,.3);
+  position: relative;
+  min-height: 20px;
+  transition: height var(--transition);
+}
+
+.stair-block::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  right: 4px;
+  height: 4px;
+  background: rgba(255,255,255,.25);
+  border-radius: 0 0 4px 4px;
+}
+
+.stair-label {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  text-align: center;
+}
+
+.stair-n {
+  font-size: .68rem;
+  color: var(--gray-400);
+}
+
+/* Warna tangga berdasarkan nilai */
+.stair-block.negative {
+  background: linear-gradient(180deg, #fb923c, #ef4444);
+}
+
+.stair-block.zero {
+  background: linear-gradient(180deg, #a3e635, #22c55e);
+}
+
+/* ================================================================
+   BAR CHART (siap digunakan)
+   ================================================================ */
+.bar-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 160px;
+  padding: 8px 0 0;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--blue-mid), var(--blue-main));
+  animation: growUp .5s ease both;
+  transition: height var(--transition);
+}
+
+.bar-val {
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.bar-idx {
+  font-size: .65rem;
+  color: var(--gray-400);
+}
+
+/* ================================================================
+   REFLEKSI KONSEP
+   ================================================================ */
+.formula-box {
+  background: linear-gradient(135deg, var(--blue-soft), var(--blue-light));
+  border: 2px solid var(--blue-mid);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.formula-box .formula {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  letter-spacing: .5px;
+  font-style: italic;
+}
+
+.formula-box .formula-sub {
+  font-size: .82rem;
+  color: var(--gray-600);
+  margin-top: 4px;
+}
+
+.suku-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.suku-chip {
+  background: var(--blue-light);
+  border: 1.5px solid var(--blue-mid);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  animation: popIn .4s ease both;
+}
+
+/* ── Penjelasan otomatis ── */
+.penjelasan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #166534;
+  transition: all var(--transition);
+}
+
+.penjelasan.menurun {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+.penjelasan.konstan {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.penjelasan-icon {
+  font-size: 1.5rem;
+}
+
+/* ================================================================
+   EMPTY STATE
+   ================================================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gray-400);
+}
+
+.empty-state .emoji {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: .9rem;
+}
+
+/* ================================================================
+   VISIBILITY — Section toggle
+   ================================================================ */
+.section-hidden {
+  display: none;
+}
+
+.section-visible {
+  display: block;
+  animation: fadeDown .5s ease both;
+}
+
+/* ================================================================
+   FOOTER COPYRIGHT
+   ================================================================ */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px 16px;
+}
+
+.footer-badge {
+  display: inline-block;
+  background: white;
+  border: 1.5px solid var(--blue-light);
+  border-radius: 50px;
+  padding: 10px 24px;
+  box-shadow: var(--shadow-sm);
+  font-size: .82rem;
+  color: var(--gray-600);
+  letter-spacing: .3px;
+}
+
+.footer-badge strong {
+  color: var(--blue-dark);
+}
+
+/* ================================================================
+   ANIMASI
+   ================================================================ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes growUp {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to   { transform: scaleY(1); transform-origin: bottom; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile
+   ================================================================ */
+@media (max-width: 600px) {
+  .card { padding: 20px 16px; }
+  .stair-block { width: 36px; }
+  .btn { padding: 11px 20px; font-size: .9rem; }
+}

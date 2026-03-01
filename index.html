@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksplorasi Barisan Aritmetika</title>
+
+  <!-- ============================================================
+       Link ke file CSS eksternal
+       ============================================================ -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER — Judul & subjudul halaman
+       ============================================================ -->
+  <div class="header">
+    <div class="badge">Matematika Kelas 11</div>
+    <h1>📐 Eksplorasi Barisan Aritmetika</h1>
+    <p>Amati pola bilangan yang terjadi secara visual</p>
+  </div>
+
+  <!-- tombol menuju konsep barisan -->
+  <div class="centered-btn" style="text-align:center; margin-bottom:20px;">
+    <a href="index2.html" class="btn btn-primary" style="text-decoration:none;">
+      🧠 Konsep Barisan
+    </a>
+  </div>
+
+  <div class="container">
+
+    <!-- ==========================================================
+         CARD INPUT — Parameter deret aritmetika
+         ========================================================== -->
+    <div class="card" style="animation: fadeDown .5s .1s ease both; opacity:0; animation-fill-mode:forwards;">
+      <div class="card-title">
+        <div class="icon">⚙️</div>
+        Atur Parameter Barisan
+      </div>
+
+      <div class="input-grid">
+
+        <!-- Suku pertama (a) -->
+        <div class="field">
+          <label>Suku Pertama (a)</label>
+          <input
+            type="number"
+            id="inputA"
+            value="2"
+            min="-100"
+            max="100"
+            placeholder="contoh: 2"
+          />
+        </div>
+
+        <!-- Jumlah suku (n) -->
+        <div class="field">
+          <label> Suku (n)</label>
+          <input
+            type="number"
+            id="inputN"
+            value="6"
+            min="1"
+            max="20"
+            placeholder="maks 20"
+          />
+        </div>
+
+        <!-- Beda (b) — dengan slider real-time -->
+        <div class="field">
+          <label>Beda (b)</label>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="sliderB"
+              min="-20"
+              max="20"
+              value="3"
+              oninput="onSliderChange(this.value)"
+            />
+            <span class="slider-val" id="sliderVal">3</span>
+          </div>
+          <!-- Input angka yang tersinkron dengan slider -->
+          <input
+            type="number"
+            id="inputB"
+            value="3"
+            min="-100"
+            max="100"
+            placeholder="atau ketik nilai b"
+            style="margin-top:8px;"
+            oninput="onInputBChange(this.value)"
+          />
+        </div>
+
+      </div><!-- /input-grid -->
+
+      <!-- Tombol aksi -->
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="tampilkanPola()">
+          🔍 Tampilkan Pola
+        </button>
+        <button class="btn btn-reset" onclick="resetSemua()">
+          ↺ Reset
+        </button>
+      </div>
+
+    </div><!-- /card input -->
+
+
+    <!-- ==========================================================
+         CARD TANGGA — Visualisasi proporsional suku deret
+         ========================================================== -->
+    <div class="card section-hidden" id="sectionTangga">
+      <div class="card-title">
+        <div class="icon">🪜</div>
+        Visualisasi Tangga Suku
+      </div>
+      <div class="stair-container" id="stairContainer">
+        <!-- Konten dirender oleh renderStairs() di script.js -->
+        <div class="empty-state">
+          <div class="emoji">🪜</div>
+          <p>Tangga akan muncul di sini</p>
+        </div>
+      </div>
+    </div><!-- /card tangga -->
+
+
+    <!-- ==========================================================
+         CARD REFLEKSI — Rumus, suku pertama, penjelasan pola
+         ========================================================== -->
+    <div class="card section-hidden" id="sectionRefleksi">
+      <div class="card-title">
+        <div class="icon">💡</div>
+        Refleksi Konsep
+      </div>
+
+      <!-- Kotak rumus Uₙ -->
+      <div class="formula-box">
+        <div class="formula" id="formulaText">Uₙ = a + (n−1) · b</div>
+        <div class="formula-sub" id="formulaContoh">
+          Masukkan nilai untuk melihat rumus spesifik
+        </div>
+      </div>
+
+      <!-- Label 5 suku pertama -->
+      <p style="font-size:.82rem; font-weight:700; color:var(--gray-600);
+                margin-bottom:8px; text-transform:uppercase; letter-spacing:.5px;">
+        5 Suku Pertama:
+      </p>
+
+      <!-- Chip suku — dirender oleh renderRefleksi() di script.js -->
+      <div class="suku-list" id="sukuList"></div>
+
+      <!-- Penjelasan otomatis berdasarkan nilai b -->
+      <div class="penjelasan" id="penjelasan">
+        <span class="penjelasan-icon">📊</span>
+        <span id="penjelasanTeks">Pola akan muncul setelah kamu menekan tombol.</span>
+      </div>
+
+    </div><!-- /card refleksi -->
+
+  </div><!-- /container -->
+
+
+  <!-- ============================================================
+       FOOTER COPYRIGHT
+       ============================================================ -->
+  <footer>
+    <div class="footer-badge">
+      © 2025 <strong>Ni'matul Rizki Wahidah</strong>
+      &nbsp;·&nbsp; PMAT UM 23
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       Link ke file JavaScript eksternal
+       (diletakkan di akhir body agar DOM sudah siap saat JS berjalan)
+       ============================================================ -->
+  <script src="java.js"></script>
+
+</body>
+</html>
